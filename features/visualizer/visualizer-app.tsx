@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import {
   BrainCircuit,
   ChevronDown,
@@ -12,11 +13,15 @@ import {
   RotateCcw,
   StepForward,
 } from "lucide-react";
-import { InferenceCanvas } from "@/features/graph/inference-canvas";
 import { InspectorPanel } from "@/features/inspector/inspector-panel";
 import { MOCK_GENERATION } from "./mock-trace";
 import { ModelNavigation } from "./model-navigation";
 import { useVisualizerStore } from "@/stores/use-visualizer-store";
+
+const InferenceCanvas = dynamic(
+  () => import("@/features/graph/inference-canvas").then((module) => module.InferenceCanvas),
+  { ssr: false, loading: () => <div className="canvas-loading">Preparing computation graph…</div> },
+);
 
 function Brand({ compact = false }: { compact?: boolean }) {
   const setView = useVisualizerStore((state) => state.setView);

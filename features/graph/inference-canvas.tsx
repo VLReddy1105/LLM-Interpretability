@@ -14,7 +14,6 @@ import {
   useReactFlow,
 } from "@xyflow/react";
 import { Focus, Layers2, Maximize2, Minus, Plus } from "lucide-react";
-import "@xyflow/react/dist/style.css";
 import { useVisualizerStore } from "@/stores/use-visualizer-store";
 import { buildGraph, type TraceFlowEdge, type TraceFlowNode } from "./graph-data";
 import { layoutGraph } from "./layout";
